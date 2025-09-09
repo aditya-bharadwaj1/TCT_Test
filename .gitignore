@@ -1,0 +1,6 @@
+venv/
+logs/
+Document_Processing/
+generated_pdfs/
+*__pycache__*
+uploads/

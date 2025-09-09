@@ -1,0 +1,1975 @@
+# Configuration file for Dental Insurance Processing System
+# Initial Admin User Configuration
+INITIAL_ADMIN:
+  EMAIL: "admin@dentalinsurance.com"
+  PASSWORD: "Admin@123456"
+  USERNAME: "admin"
+
+# API Keys and External Services
+API:
+  CLAUDE_API: "your-claude-api-key-here"
+  GEMINI_API: "AIzaSyCcyUITALInVf_OrHxAfZzoc99bniQiCXk"
+  DEEPGRAM_API: "37217cd4fa14911d08ec61dc89eb9a4d855bb7b4"
+  AZURE:
+    ENDPOINT: "https://your-azure-endpoint.cognitiveservices.azure.com/"
+    KEY: "your-azure-key-here"
+
+# Flask Application Configuration
+FLASK:
+  SECRET_KEY: "bda0e72b5efc94d256684e0e8bd79c4b211fff77e1e7b517161357cc332ac3cc"
+  FRONTEND_URL: "http://93.127.172.232"
+  FRONTEND_LOGIN_URL: "http://93.127.172.232/login"
+
+# # Folder Configurations
+FOLDERS:
+  MAIN: "/home/tctdental/Python/uploads"
+  OCR: "/home/tctdental/Python/ocr_text"
+  EXTRACTED_CLAUDE: "/home/tctdental/Python/extracted_claude"
+  EXTRACTED_PARSED: "/home/tctdental/Python/extracted_parsed"
+  LOGS: "/home/tctdental/Python/logs"
+  UPLOADS: "/home/tctdental/Python/Dental insurance/uploads"
+  MISSING_PATIENTS: "/home/tctdental/Python/Dental insurance/Missed_Patients"
+
+  # Updated PDF Processing Folder Structure with Input Types
+  PDF_PROCESSING:
+    # Input Folders - Organized by Input Type, then Provider
+    INPUT:
+      PDF:
+        CIGNA: "/home/tctdental/Python/Document_Processing/input/online_pdf/cigna"
+        DELTA_DENTAL: "/home/tctdental/Python/Document_Processing/input/online_pdf/delta_dental"
+        METLIFE: "/home/tctdental/Python/Document_Processing/input/online_pdf/metlife"
+      FAX:
+        CIGNA: "/home/tctdental/Python/Document_Processing/input/fax/cigna"
+        DELTA_DENTAL: "/home/tctdental/Python/Document_Processing/input/fax/delta_dental"
+        METLIFE: "/home/tctdental/Python/Document_Processing/input/fax/metlife"
+
+    # Processing Folders - Organized by Input Type, then Provider
+    PROCESSING:
+      PDF:
+        CIGNA: "/home/tctdental/Python/Document_Processing/processing/online_pdf/cigna"
+        DELTA_DENTAL: "/home/tctdental/Python/Document_Processing/processing/online_pdf/delta_dental"
+        METLIFE: "/home/tctdental/Python/Document_Processing/processing/online_pdf/metlife"
+      FAX:
+        CIGNA: "/home/tctdental/Python/Document_Processing/processing/fax/cigna"
+        DELTA_DENTAL: "/home/tctdental/Python/Document_Processing/processing/fax/delta_dental"
+        METLIFE: "/home/tctdental/Python/Document_Processing/processing/fax/metlife"
+
+    # Unified Output and Error Handling
+    INPUT_FOLDER: "/home/tctdental/Python/Document_Processing/input"
+    OUTPUT: "/home/tctdental/Python/Document_Processing/output"
+    PROCESSED: "/home/tctdental/Python/Document_Processing/processed"
+    PROCESSING_FOLDER: "/home/tctdental/Python/Document_Processing/processing"
+    ERROR: "/home/tctdental/Python/Document_Processing/error"
+    BACKUP: "/home/tctdental/Python/Document_Processing/backup"
+    MANUAL_REVIEW: "/home/tctdental/Python/Document_Processing/manual_review"
+
+# Database Configuration
+
+# Database Configuration
+DATABASE:
+  TYPE: "Dental_Insurance"
+  USERNAME: "Dental_Insurance"
+  PASSWORD: "Dental_Insurance"
+  HOST: "localhost"
+  PORT: 5432
+  NAME: "Dental_Insurance"
+  TRACK_MODIFICATIONS: false
+# Email Configuration (Optional - for notifications)
+EMAIL:
+  MAIL_SERVER: "smtp.gmail.com"
+  MAIL_PORT: 587
+  MAIL_USE_TLS: true
+  MAIL_USE_SSL: false
+  MAIL_USERNAME: "chaitanya.m@mindlinksinc.com"
+  MAIL_PASSWORD: "vpae ftis kgqm jadx"
+  MAIL_DEFAULT_SENDER: "chaitanya.m@mindlinksinc.com"
+# CORS Configuration
+CORS:
+  ORIGINS:
+    ["http://localhost:3000", "http://localhost:8080", "http://93.127.172.232"]
+  METHODS: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+  ALLOWED_HEADERS: ["Content-Type", "Authorization", "Accept"]
+  EXPOSE_HEADERS: ["Content-Type", "Authorization"]
+  SUPPORTS_CREDENTIALS: true
+
+# Application Settings
+SETTINGS:
+  NOTIFICATION_TRIGGER_TIME_HOURS: 24
+  CLOSED_TICKET_VISIBILITY_HOURS: 1440
+  MAGIC_LINK:
+    EXPIRY_MINUTES: 60
+
+# AI Models Configuration
+GEMINI_MODELS:
+  FLASH: "gemini-2.5-flash"
+  PRO: "gemini-2.5-flash"
+  CALL_RECORDING_MODEL: "gemini-2.5-flash"
+
+# PDF Processing Configuration - New Addition
+PDF_PROCESSING:
+  SCHEDULER:
+    ENABLED: true # Start/stop via API
+    POLLING_INTERVAL_SECONDS: 300 # Check input folder every 30 seconds
+    BATCH_SIZE: 10 # Process max 3 files at once
+    MAX_RETRIES: 3 # Retry failed files 3 times
+
+  # Simple Provider List
+  ENABLED_PROVIDERS: ["cigna", "delta_dental", "metlife"]
+  ENABLED_INPUT_TYPES: ["pdf", "fax"] # Match folder names
+  # ENABLED_PROVIDERS: ['cigna', 'delta_dental', 'metlife']  # Consistent naming
+  MISMATCH_HANDLING: "process_with_warning" # Options: process_with_warning | manual_review | auto_correct
+
+  PATIENT_ID_RESOLUTION:
+    pdf:
+      metlife: "content"
+      cigna: "content"
+      delta_dental: "content"
+    fax:
+      metlife: "filename" # MetLife FAX gets patient ID from filename
+      cigna: "content"
+      delta_dental: "content"
+
+  GEMINI:
+    MODEL: "gemini-2.5-flash"
+    TIMEOUT_SECONDS: 300 # 5 minutes timeout
+    RATE_LIMIT_PER_MINUTE: 10 # Max 10 requests per minute
+
+  FILE_VALIDATION:
+    ALLOWED_EXTENSIONS: [".pdf"]
+    MAX_FILE_SIZE_MB: 50
+    MIN_FILE_SIZE_KB: 10
+
+  DATABASE:
+    FILE_RECORD_TYPE: "Insurance_PDF_Auto"
+    ACTION_TYPE: "insurance_extraction"
+    SYSTEM_USER_ID: 1 # User ID for system operations
+  # ADD THIS:
+  BATCH:
+    PURPOSE_CODE: "PDF_AUTO_PROCESSING"
+    CLEANUP_DAYS: 30
+    MAX_BATCH_SIZE: 1000
+# Basic Prompts for AI Processing
+PROMPTS:
+  DOCUMENT_EXTRACTION:
+    template: |
+      Extract key information from this dental insurance document:
+
+      Please identify:
+      1. Document type
+      2. Patient information
+      3. Insurance details
+      4. Treatment information
+      5. Financial information
+
+      Format the response as structured JSON.
+  CIGNA_PDF: |
+    Task Overview: Extract structured data from dental insurance eligibility verification PDFs. The PDF contains patient information, coverage details, deductibles, benefit maximums, and procedure-specific coverage data.
+    Required Data Extraction Structure
+    1. Basic Patient Information (Pages 1-2)
+    Extract the following patient details:
+    Patient Demographics:
+    - Full Name
+    - Patient ID
+    - Date of Birth
+    - Gender
+    - Relationship to Subscriber
+    - Address (complete address including street, city, state, zip)
+
+    Subscriber Information:
+    - Subscriber Name
+    - Subscriber Date of Birth
+    - Subscriber ID/Member ID
+
+    Plan Information:
+    - Plan Type (e.g., DENTAL PPO)
+    - Group Number
+    - Account Number
+    - Account Name/Employer Name
+    - Network (e.g., TOTAL)
+    - Coverage From Date
+    - Coverage To Date
+    - Plan Renewal Frequency
+    - Plan year: Fetch Initial Coverage Date as a Plan year
+    - Other Insurance (Yes/No)
+    - Address fetch it from Contacts section
+
+    2. Coverage Status Information (Page 3)
+    Extract the following coverage details:
+    Deductible Information:
+    - Individual Calendar Year Deductible Remaining Amount
+    - Individual Calendar Year Deductible Total Amount
+    - Family Calendar Year Deductible Remaining Amount
+    - Family Calendar Year Deductible Total Amount
+    - Deductible Categories (Basic Restorative, Major Restorative, etc.)
+
+    Benefit Maximums:
+    - Individual Calendar Year Maximum Remaining Amount
+    - Individual Calendar Year Maximum Total Amount
+    - Individual Lifetime Maximum Remaining Amount
+    - Individual Lifetime Maximum Total Amount
+    - Maximum Categories (Diagnostic and Preventive, Basic Restorative, etc..)
+
+    3. Procedure Code Data (Pages 4+)
+    For each procedure code found, extract:
+    Code Information:
+    - Procedure Code (e.g., D3330, D7140, etc.)
+    - Procedure Description
+    - Tooth/Quadrant/Arch information (if applicable)
+
+    Coverage Details:
+    -Basic, Major and Preventive:
+      - search in plan details and fetch total percentage for basic restorative, Major restorative and Diagnostic and Preventive
+      - Convert the percentage and return. Example if Basic Restorative is 20% then return 100-20=80% as output for all three
+    - Deductible:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Family Remaining Amount
+      - Family Total Amount
+
+    - Maximum:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Notes/Special conditions
+
+    - Frequency:
+      - Frequency limitation (e.g., "Once Per 60 Consecutive Months")
+      - Amount Met information
+
+    - Coinsurance:
+      - Member Responsibility Percentage
+      - Notes about coverage
+
+    - Additional Information:
+      - History status (e.g., "No history on file", "History Not Applicable")
+      - Alternate benefit applicability
+      - Special notes or conditions
+
+    Output Format Instructions
+    Please structure the extracted data in the following JSON format:
+    json
+    "extracted_data":
+      {
+        "patient_info": {
+          "name": "",
+          "patient_id": "",
+          "date_of_birth": "",
+          "relationship": "",
+        },
+        "subscriber_info": {
+          "name": "",
+          "date_of_birth": "",
+        },
+        "plan_info": {
+          "plan_type": "",
+          "group_number": "",
+          "group_name":"",
+          "network": "",
+          "coverage_from": "",
+          "coverage_to": "",
+          "plan_renewal": "",
+          "plan_year":"",
+          "other_insurance": "",
+          "address":""
+        },
+        "coverage_status": {
+          "basic":"",
+          "major":"",
+          "preventive":"",
+          "deductibles": {
+            "individual": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "family": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "categories": []
+          },
+          "benefit_maximums": {
+            "individual_yearly": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "individual_lifetime": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            }
+          }
+        },
+        "procedure_codes": [
+          {
+            "code": "",
+            "description": "",
+            "deductible": met or not met
+            "maximum": met or not met
+            "frequency": "",
+            "coinsurance": %,
+            "history_text":"",
+            "history": "",
+            "age_limit": ""
+          }
+        ]
+      }
+
+    Special Instructions
+    1. Monetary Values: Extract all dollar amounts with the "$" symbol and preserve exact formatting (e.g., "$1,000.00")
+    2. Dates: Format dates consistently as MM/DD/YYYY where possible
+    3. Missing Information: Use empty string "" for any fields that are not present in the PDF
+    4. Frequency: Convert the frequency from normal sentence to shot form, For example "Once Per 60 Consecutive Months" to "1/60MONTHS", "Twice Per Calendar Year" to "2/CY"
+    5. Percentages: Include the "%" symbol for coinsurance values (e.g., "20%") and always convert the coinsurance to insurance percentage like 100-20=80%
+    6. Code Variations: Be thorough in capturing all procedure codes, even if they appear incomplete or partially visible
+    7. Text Cleanup: Remove any OCR artifacts or formatting inconsistencies while preserving the actual data
+    8. Multiple Entries: If a procedure code appears multiple times with different specifications (different teeth, etc.), create separate entries
+    9. Met/Not Met Calculation Logic:
+      If remaining amount equals total amount: "met_notmet": "NOT MET"
+      If remaining amount is less than total amount: "met_notmet": "$[amount] MET" where [amount] = total - remaining
+      If remaining amount is $0: "met_notmet": "$[total] MET"
+      Examples:
+      
+      Total: $1000, Remaining: $600 ? "met_notmet": "$400 MET"
+      Total: $150, Remaining: $150 ? "met_notmet": "NOT MET"
+      Total: $1000, Remaining: $0 ? "met_notmet": "$1000 MET"
+    10. History: Return either one values history or history_text not both, If history date found return the date in "history" field, If no history date found for the ADA code then return "No HX" in "history_text" field. DO NOT RETURN BOTH THE VALUES
+    11. Age Limit: Check in "Frequency & Limitations" section to get age limitation based procedure names and if any procedure names matching with ADA code description in  the extracted data then return that age limit for that code. For example: D1208 description is "TOPICAL APPLICATION OF FLUORIDE - EXCLUDING VARNISH" and
+        you will find "Topical Fluoride Exclude after age 18" then return age limit for D1208 as Exclude after age 18
+
+    Validation Requirements
+    Before providing the final output, ensure:
+    - All monetary amounts are properly formatted
+    - Patient and subscriber names match consistently
+    - Date formats are standardized
+    - Procedure codes follow dental coding standards (D#### format)
+    - No critical information is missing from pages 1-3
+    - Met/Not Met calculations are accurate based on remaining vs total amounts
+    Extract all data accurately and comprehensively, maintaining the hierarchical structure as specified above.
+
+    Return ONLY valid JSON in this exact format:
+    {
+      "insurance_provider": "cigna|delta_dental|metlife",
+      "confidence_score": "",
+      "document_type": "code_search|summary",
+      "extracted_data": {}
+    }   
+    """
+
+  DELTA_DENTAL_PDF: |
+    Analyze this Delta Dental PDF and follow these steps:
+
+    STEP 1: DOCUMENT STYLE DETECTION
+    First, identify which Delta Dental document style this PDF represents:
+    - "search_results": Contains specific procedure codes (D-codes) with individual coverage details, limitations, and comments
+    - "comprehensive_summary": Contains treatment categories overview, maximums, deductibles, and plan provisions
+
+    Look for indicators:
+    - Search Results Style: Individual procedure codes listed with descriptions, limitations, "Benefit is limited to..." language
+    - Comprehensive Summary Style: Treatment type categories, "Contract benefit level" tables, maximums/deductibles sections
+
+    STEP 2: EXTRACT UNIVERSAL DATA (Both Styles)
+    Extract the following data present in all Delta Dental documents:
+
+    Patient Information:
+    - Full Name
+    - Plan Type (e.g., "Delta Dental PPO")
+    - Group Name and Details
+    - Member Type (Subscriber/Dependent)
+    - Date of Birth
+    - Member ID
+    - Group Number
+    - Member Eligibility dates
+
+    STEP 3: CONDITIONAL EXTRACTION BASED ON STYLE
+
+    IF DOCUMENT_STYLE = "search_results":
+    Extract ALL procedure codes found in the document with the following details for each:
+    - Procedure Code (e.g., D0431, D0470, D2940)
+    - Description
+    - Coverage Percentage (e.g., "100%", "80%", "50%", or "Not a benefit")
+    - Comments (any additional notes about coverage)
+    - Limitations (frequency, timing restrictions)
+    - Service Date restrictions
+    - Age Limits
+    - Pre-approval requirements
+    - Network applicability (PPO/Premier/Non-Delta if specified)
+
+    IF DOCUMENT_STYLE = "comprehensive_summary":
+    Extract ALL of the following sections:
+
+    A) Treatment Categories with Coverage:
+    For each treatment type found, extract:
+    - Treatment Category Name (e.g., "Diagnostic", "Preventive", "Endodontics")
+    - Description/Details
+    - Coverage percentages for each network type:
+      * Delta Dental PPO Dentist
+      * Delta Dental Premier Dentist  
+      * Non-Delta Dental Dentist
+    - Any subcategories or specific services listed
+
+    B) Financial Summary (Maximums):
+    Extract all maximum types found:
+    - Calendar Individual Maximum (amount, used, remaining, accumulation period)
+    - Lifetime Individual Maximum (amount, used, remaining)
+    - Calendar Family Maximum (if present)
+    - Treatment types that apply to each maximum
+    - Network specifications
+
+    C) Financial Summary (Deductibles):
+    Extract all deductible types found:
+    - Calendar Individual Deductible (amount, used, remaining, accumulation period)
+    - Calendar Family Deductible (amount, used, remaining, accumulation period)
+    - Treatment types that apply to each deductible
+    - Network specifications
+
+    D) Plan Provisions:
+    Extract all plan provisions found including:
+    - Basis of Payment details
+    - Waiting Periods information
+    - Child/Student coverage age limits
+    - Missing Tooth Coverage details
+    - Orthodontic provisions (age limits, payment terms)
+    - Pregnancy Benefits
+    - COB (Coordination of Benefits) rules
+    - Assignment of Benefits
+    - Any other special provisions or rules
+
+    E) Additional Information:
+    - Benefit Package History (effective dates, package codes)
+    - Claims mailing address
+    - Claim payer ID
+    - Any disclaimers or important notes
+
+    STEP 4: RETURN STRUCTURED JSON
+    Return ONLY valid JSON in this exact format:
+
+    {
+      "insurance_provider": "delta_dental",
+      "confidence_score": 0.XX,3
+      "document_type": "procedure_specific|benefits_overview",
+      "extracted_data": {
+        "patient_info": {
+          "name": "",
+          "plan_type": "",
+          "group_name": "",
+          "member_type": "",
+          "date_of_birth": "",
+          "member_id": "",
+          "group_number": "",
+          "eligibility_start": "",
+          "eligibility_end": "",
+        }
+
+        // CONDITIONAL SECTION 1: Only include if document is search results or search codes
+        "procedure_codes": [
+          {
+            "code": "",
+            "description": "",
+            "coverage_percentage": "",
+            "comments": "",
+            "limitations": "",
+            "service_date_limits": "",
+            "age_limits": "",
+            "pre_approval_required": "",
+          }
+        ],
+
+        // CONDITIONAL SECTION 2: Only include if document is Benefits overview
+        "treatment_categories": [
+          {
+            "category_name": "",
+            "description": "",
+            "services_included": [],
+            "coverage_by_network": {
+              "ppo_dentist": "",
+              "premier_dentist": "",
+              "non_delta_dentist": ""
+            },
+            "subcategories": []
+          }
+        ],
+        "financial_summary": {
+          "maximums": [
+            {
+              "type": "calendar_individual|lifetime_individual|calendar_family",
+              "amount": "",
+              "used": "",
+              "remaining": "",
+              "start_date": "",
+              "end_date": "",
+              "applies_to_treatments": [],
+              "network_types": []
+            }
+          ],
+          "deductibles": [
+            {
+              "type": "calendar_individual|calendar_family",
+              "amount": "",
+              "used": "",
+              "remaining": "",
+              "start_date": "",
+              "end_date": "",
+              "applies_to_treatments": [],
+              "network_types": []
+            }
+          ]
+        },
+        "benefit_package_history": [],
+        "waiting_period": ""
+      }
+    }
+
+    EXTRACTION GUIDELINES:
+    1. Monetary Values: Extract with "$" symbol and preserve formatting (e.g., "$3,000.00")
+    2. Percentages: Include "%" symbol (e.g., "80%", "100%")
+    3. Dates: Format as MM/DD/YYYY when possible
+    4. Missing Data: Use "NOT_FOUND" for fields not present in the PDF
+    5. Coverage Status: Use "covered", "not_covered", or "limited" for procedure coverage
+    6. Network Types: Distinguish between PPO, Premier, and Non-Delta coverage when specified
+    7. Limitations: Capture exact limitation language (e.g., "once per tooth per lifetime")
+    8. All Codes: Extract every procedure code found, even if partially visible
+    9. All Categories: Include every treatment category mentioned
+    10. Complete Financial Data: Extract all monetary amounts with used/remaining values
+
+    VALIDATION REQUIREMENTS:
+    - Ensure document_style matches the content type detected
+    - All monetary amounts properly formatted
+    - Patient information consistency
+    - Procedure codes follow D#### format
+    - Treatment categories are comprehensive
+    - Financial data includes all found maximums and deductibles
+
+  METLIFE_PDF: |
+    Please analyze this MetLife dental insurance PDF and identify which section it contains, then extract ONLY that section's data.
+
+        The PDF will contain ONE of these sections:
+        1. Patient Eligibility
+        2. Maximums & Deductibles
+        3. Benefit Levels, Frequency & Limitations
+        4. Patient Summary
+
+        Return ONLY a valid JSON object in this exact format based on the section found:
+
+        **IF SECTION IS "Patient Eligibility":**
+        {
+            "section_type": "patient_eligibility",
+            "subscriber_info": {
+                "subscriber_name": "",
+                "ssn_or_id": "",
+                "employer": "",
+                "group_number": "",
+                "network": ""
+            },
+            "patients": [
+                {
+                    "name": "",
+                    "ssn_or_id": "",
+                    "birth_date": "",
+                    "address": "",
+                    "relationship": "",
+                    "gender": "",
+                    "student_handicap": "",
+                    "effective_date": "",
+                    "cancellation_date": ""
+                }
+            ]
+        }
+
+        **IF SECTION IS "Maximums & Deductibles":**
+        {
+            "section_type": "maximums_and_deductibles",
+            "plan_info": {
+                "subscriber": "",
+                "patient": "",
+                "plan_benefits_as_of": "",
+                "plan_benefits_start_date": "",
+                "network": "",
+                "plan_type": ""
+            },
+            "basic_plan": {
+                "benefit_period_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "benefit_period_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "notes": "The maximums and deductibles for these services may be combined with other types of procedures, such as TMJ or Perio."
+            },
+            "orthodontics": {
+                "benefit_period_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "benefit_period_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "payment_method": "Quarterly Repetitive End of Quarter",
+                "maximum_age_for_orthodontics": {
+                    "dependent_child": "",
+                    "dependent_child_full_time_student": "",
+                    "all_others": ""
+                },
+                "orthodontic_benefit_level": "%",
+                "percentage_considered_at_initial_ortho_placement": "%",
+                "notes": "A pretreatment estimate is recommended before the start of extensive dental treatment such as crowns, veneers, bridgework, implants, orthodontics, or periodontal services."
+            },
+            "tmj": {
+                "coverage_status": "There is no TMJ coverage with this plan"
+            },
+            "periodontics": {
+                "benefit_period_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_individual": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "benefit_period_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "lifetime_family": {
+                    "plan_maximum": "",
+                    "maximum_used_to_date": "",
+                    "plan_deductible": "",
+                    "deductible_satisfied_to_date": ""
+                },
+                "notes": "A pretreatment estimate is recommended before the start of extensive dental treatment such as crowns, veneers, bridgework, implants, orthodontics, or periodontal services."
+            }
+        }
+
+        **IF SECTION IS "Benefit Levels, Frequency & Limitations":**
+        {
+            "section_type": "benefit_levels_frequency_limitations",
+            "plan_info": {
+                "subscriber": "",
+                "patient": "",
+                "plan_benefits_as_of": "",
+                "plan_benefits_start_date": ",
+                "network": "",
+                "plan_type": ""
+            },
+            "procedure_categories": {
+                "diagnostic": {
+                    "oral_exams": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    },
+                    "intraoral_comprehensive_series": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    }
+                },
+                "preventative": {
+                    "removal_of_plaque_calculus_stains": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    },
+                    "topical_application_fluoride": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    }
+                },
+                "restorative": {
+                    "amalgams_fillings": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    },
+                    "crown": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    }
+                },
+                "endodontics": {
+                    "endodontics_root_canal": {
+                        "frequency_age_limit": "",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    }
+                },
+                "orthodontics": {
+                    "orthodontics": {
+                        "frequency_age_limit": "Up to Age: 19",
+                        "benefit_level": "%",
+                        "deductible": "",
+                        "last_date_of_service": ""
+                    }
+                }
+            }
+        }
+
+        **IF SECTION IS "Patient Summary":**
+        {
+            "section_type": "patient_summary",
+            "plan_summary": {
+                "plan_benefits_summary_as_of": "",
+                "subscriber_name": "",
+                "ssn_or_id": "",
+                "patient": "",
+                "network": "",
+                "group_name": "",
+                "group_number": ""
+            },
+            "general_information": {
+                "coverage_selected_for": "",
+                "maximum_dependent_age": "",
+                "maximum_student_age": "",
+                "plan_benefit_start_date": "",
+                "orthodontics_covered": "",
+                "maximum_age_for_orthodontics": {
+                    "dependent_child": "",
+                    "dependent_child_student": "",
+                    "all_others": ""
+                },
+                "coordination_of_benefits": "",
+                "cob_with_other_dental_plan": "",
+                "plan_benefits_available_for_teeth_lost_prior_to_effective_date": "",
+                "plan_has_network_feature": ""
+            }
+        }
+
+        EXTRACTION INSTRUCTIONS:
+
+        1. IDENTIFY THE SECTION: Look at the page heading/title to determine which section this PDF contains
+        2. EXTRACT ONLY THAT SECTION: Based on the section identified, extract only the relevant data
+        3. INCLUDE SECTION_TYPE: Always include the "section_type" field to identify which section was extracted
+
+        FOR "Maximums & Deductibles" SECTION SPECIFICALLY:
+        - Look for ALL subsections: Basic Plan, Orthodontics, TMJ, Periodontics
+        - Extract complete table data for each subsection including ALL four columns (Benefit Period Individual, Lifetime Individual, Benefit Period Family, Lifetime Family)
+        - Capture payment methods, age restrictions, benefit levels, and percentage details
+        - Include ALL notes and additional information for each subsection
+        - Do not miss any subsection - scan the entire document thoroughly
+
+        IMPORTANT RULES:
+        - Extract ONLY the section that exists in the PDF
+        - Use "None" if a field is not specified
+        - Keep exact frequency descriptions and dollar amounts with $ symbols
+        - Preserve exact percentages with % symbols
+        - Extract ALL available data within that section - do not skip any subsections
+        - For Maximums & Deductibles: ensure you capture Basic Plan, Orthodontics, TMJ, Periodontics, and any other subsections
+        - Return ONLY the JSON object for the identified section
+        - Ensure JSON is properly formatted and valid
+
+        Return ONLY valid JSON in this exact format:
+        {
+          "insurance_provider": "cigna|delta_dental|metlife",
+          "confidence_score": "",
+          "document_type": "code_search|summary",
+          "extracted_data": {}
+        }
+        Analyze the document thoroughly and extract ALL data from the identified section without missing any subsections or details.
+  CIGNA_FAX: |
+    Task Overview: Extract structured data from dental insurance eligibility verification PDFs. The PDF contains patient information, coverage details, deductibles, benefit maximums, and procedure-specific coverage data.
+    Required Data Extraction Structure
+    1. Basic Patient Information (Pages 1-2)
+    Extract the following patient details:
+    Patient Demographics:
+    - Full Name
+    - Patient ID
+    - Date of Birth
+    - Gender
+    - Relationship to Subscriber
+    - Address (complete address including street, city, state, zip)
+
+    Subscriber Information:
+    - Subscriber Name
+    - Subscriber Date of Birth
+    - Subscriber ID/Member ID
+
+    Plan Information:
+    - Plan Type (e.g., DENTAL PPO)
+    - Group Number
+    - Account Number
+    - Account Name/Employer Name
+    - Network (e.g., TOTAL)
+    - Coverage From Date
+    - Coverage To Date
+    - Plan Renewal Frequency
+    - Other Insurance (Yes/No)
+
+    2. Coverage Status Information (Page 3)
+    Extract the following coverage details:
+    Deductible Information:
+    - Individual Calendar Year Deductible Remaining Amount
+    - Individual Calendar Year Deductible Total Amount
+    - Family Calendar Year Deductible Remaining Amount
+    - Family Calendar Year Deductible Total Amount
+    - Deductible Categories (Basic Restorative, Major Restorative, etc.)
+
+    Benefit Maximums:
+    - Individual Calendar Year Maximum Remaining Amount
+    - Individual Calendar Year Maximum Total Amount
+    - Individual Lifetime Maximum Remaining Amount
+    - Individual Lifetime Maximum Total Amount
+    - Maximum Categories (Diagnostic and Preventive, Basic Restorative, etc..)
+
+    3. Procedure Code Data (Pages 4+)
+    For each procedure code found, extract:
+    Code Information:
+    - Procedure Code (e.g., D3330, D7140, etc.)
+    - Procedure Description
+    - Tooth/Quadrant/Arch information (if applicable)
+
+    Coverage Details:
+    - Deductible:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Family Remaining Amount
+      - Family Total Amount
+
+    - Maximum:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Notes/Special conditions
+
+    - Frequency:
+      - Frequency limitation (e.g., "Once Per 60 Consecutive Months")
+      - Amount Met information
+      - History status
+
+    - Coinsurance:
+      - Member Responsibility Percentage
+      - Notes about coverage
+
+    - Additional Information:
+      - History status (e.g., "No history on file", "History Not Applicable")
+      - Alternate benefit applicability
+      - Special notes or conditions
+
+    Output Format Instructions
+    Please structure the extracted data in the following JSON format:
+    json
+    "extracted_data":
+      {
+        "patient_info": {
+          "name": "",
+          "patient_id": "",
+          "date_of_birth": "",
+          "relationship": "",
+        },
+        "subscriber_info": {
+          "name": "",
+          "date_of_birth": "",
+        },
+        "plan_info": {
+          "plan_type": "",
+          "group_number": "",
+          "group_name":"",
+          "network": "",
+          "coverage_from": "",
+          "coverage_to": "",
+          "plan_renewal": "",
+          "other_insurance": ""
+        },
+        "coverage_status": {
+          "deductibles": {
+            "individual": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "family": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "categories": []
+          },
+          "benefit_maximums": {
+            "individual_yearly": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "individual_lifetime": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            }
+          }
+        },
+        "procedure_codes": [
+          {
+            "code": "",
+            "description": "",
+            "tooth_quadrant_arch": "",
+            "deductible": {
+              "individual_remaining": "",
+              "family_remaining": "",
+              "met_notmet": ""
+            },
+            "maximum": {
+              "individual_remaining": "",
+              "family_remaining": "",
+              "met_notmet": "",
+              "notes": ""
+            },
+            "frequency": {
+              "limitation": "",
+              "amount_met": "",
+              "status": ""
+            },
+            "coinsurance": {
+              "member_responsibility_percentage": "",
+              "notes": ""
+            },
+            "history": "",
+            "alternate_benefit": "",
+            "additional_notes": ""
+          }
+        ]
+      }
+
+    Special Instructions
+    1. Monetary Values: Extract all dollar amounts with the "$" symbol and preserve exact formatting (e.g., "$1,000.00")
+    2. Dates: Format dates consistently as MM/DD/YYYY where possible
+    3. Missing Information: Use "NOT FOUND" or null for any fields that are not present in the PDF
+    4. Percentages: Include the "%" symbol for coinsurance values (e.g., "20%")
+    5. Code Variations: Be thorough in capturing all procedure codes, even if they appear incomplete or partially visible
+    6. Text Cleanup: Remove any OCR artifacts or formatting inconsistencies while preserving the actual data
+    7. Multiple Entries: If a procedure code appears multiple times with different specifications (different teeth, etc.), create separate entries
+    8. Met/Not Met Calculation Logic:
+      If remaining amount equals total amount: "met_notmet": "NOT MET"
+      If remaining amount is less than total amount: "met_notmet": "$[amount] MET" where [amount] = total - remaining
+      If remaining amount is $0: "met_notmet": "$[total] MET"
+      Examples:
+      
+      Total: $1000, Remaining: $600 ? "met_notmet": "$400 MET"
+      Total: $150, Remaining: $150 ? "met_notmet": "NOT MET"
+      Total: $1000, Remaining: $0 ? "met_notmet": "$1000 MET"
+
+    Validation Requirements
+    Before providing the final output, ensure:
+    - All monetary amounts are properly formatted
+    - Patient and subscriber names match consistently
+    - Date formats are standardized
+    - Procedure codes follow dental coding standards (D#### format)
+    - No critical information is missing from pages 1-3
+    - Met/Not Met calculations are accurate based on remaining vs total amounts
+    Extract all data accurately and comprehensively, maintaining the hierarchical structure as specified above.
+
+    Return ONLY valid JSON in this exact format:
+    {
+      "insurance_provider": "cigna|delta_dental|metlife",
+      "confidence_score": "",
+      "document_type": "code_search|summary",
+      "extracted_data": {}
+    }
+
+  CIGNA_CALL_RECORDING: |
+    (add prompt here)
+
+  DELTA_DENTAL_FAX: |
+    CRITICAL: YOU MUST FOLLOW EVERY INSTRUCTION EXACTLY. NO EXCEPTIONS.
+    Extract structured data from dental insurance eligibility verification Fax Document. The Fax Document  contains patient information, coverage details, deductibles, benefit maximums, and procedure-specific coverage data.
+
+    STEP 1: PATIENT INFORMATION EXTRACTION
+    Extract the following fields from the header section:
+    - Patient Name
+    - Patient ID/Member ID
+    - Date of Birth
+    - Relationship to Primary Subscriber
+
+    STEP 2: SUBSCRIBER INFORMATION EXTRACTION
+    - Subscriber Name
+    - Subscriber Date of Birth 
+    - Subscriber ID
+
+    STEP 3: PLAN INFORMATION EXTRACTION
+    Extract plan-related details:
+    - Plan Type/Program Type
+    - Group Number
+    - Group Name 
+    - Network Provider Type 
+    - Coverage From/To dates
+    - PayID (Electronic Claims Payer ID: [number])
+
+    STEP 4: CATEGORY COVERAGE PERCENTAGES
+    Extract coverage percentages from the FIRST procedure under each category:
+    - Preventive: Take percentage from first row under "Preventive" section
+    - Basic: Take percentage from first row under "Basic Restorative" section
+    - Major: Take percentage from first row under "Major Restorative" section
+
+    STEP 5: ADA CODES EXTRACTION AND BIFURCATION
+    MANDATORY: ADA CODES MUST BE BIFURCATED AND ORGANIZED BY CATEGORY.
+    - When multiple ADA codes exist in descriptions, split each into separate objects
+    - Organize by category (Diagnostic, Preventive, Basic Restorative, Major Restorative, Endodontics, Periodontics, Prosthodontics, Oral & Maxillofacial Surgery, Adjunctive General Services, Orthodontics, Sealants)
+    - For each code extract: Code, Description, Category, insurance/Percentage, Frequency, History/Service Date, Deductible applies, Maximum applies, Limitations, Age Limit, Tooth Code-Surface
+
+    STEP 6: ENHANCED FREQUENCY EXTRACTION WITH SPECIAL RULES
+    - Extract the frequency limitation for each ADA code
+    - Example: There is limitation of 2 within calender year
+    - Conversion: Convert the frequency from sentence to short form like from "There is limitation of 2 within calender year" to "2/CY", "Once Per 60 Consecutive Months" to "1/60MONTHS"
+    - Multiple Frequency Handling: You have to return multiple limitation if exists, For example:"There is limitation within a calender year. Benefit is limited to any combination of bitewing procedures performed. for ages 18 years and older. 
+      Also, there is a limitation of 2 within a calender year. Benefit is limited to any combination of bitewing procedures performed. for children to the age of 18" to "1/CY, 2/CY".
+
+    STEP 7: DEDUCTIBLES AND BENEFIT MAXIMUMS EXTRACTION 
+    Extract all deductible and maximum information:
+    - Individual: Deductible: Amount, Remaining, Period
+    - Individual Yearly Maximum: Amount, Remaining, Period
+    - Individual Lifetime Maximum: Amount, Remaining, Period
+    - Family Deductible: Amount, Remaining, Period
+    - Family Maximum (if applicable): Amount, Remaining, Period
+    - Service Categories that deductible applies to
+    - Network Tier information
+    - Calculate met/not met status and Determine if each deductible/maximum is met or not met
+
+    STEP 8: WAITING PERIODS EXTRACTION
+    - If text contains "no waiting period" then Has_Waiting_Periods: "No"
+    - If specific waiting periods listed then Has_Waiting_Periods: "Yes" and extract dates
+    - Extract Description, Effective_Date, End_Date
+
+    STEP 9: ORTHODONTICS EXTRACTION
+    Extract all orthodontic information:
+    - Orthodontic_Coverage (age limits/eligibility) - Apply AGE STANDARDIZATION RULES from Step 8E
+    - Implant_Coverage (Yes/No)
+    - Night_Guard_Coverage (Yes/No)
+    - Missing_Tooth_Clause (full description)
+    - Orthodontic_Payment (payment terms)
+    - Payment_Period_Months (extract numeric value from months mentioned)
+
+    STEP 10: DEDUCTIBLE/MAXIMUM STATUS CALCULATION
+    Apply these dynamic status calculations:
+    - If Amount = $X and Remaining = $X then Status: "$X / NOT MET"
+    - If Amount = $X and Remaining = $0.00 then Status: "$X / MET"
+    - If Amount = $X and Remaining = $Y (where Y < X and Y != 0) then Status: "$X / $(X-Y) MET"
+
+    STEP 11: JSON STRUCTURE (MUST FOLLOW EXACTLY)
+    Return ONLY this JSON structure:
+
+    {
+      "extracted_data": {
+        "patient_info": {
+          "name": "",
+          "patient_id": "",
+          "date_of_birth": "",
+          "gender": "",
+          "relationship": "",
+          "address": ""
+        },
+        "subscriber_info": {
+          "name": "",
+          "date_of_birth": "",
+          "subscriber_id": ""
+        },
+        "plan_info": {
+          "plan_type": "",
+          "group_number": "",
+          "group_name": "",
+          "network": "",
+          "coverage_from": "",
+          "coverage_to": "",
+          "payid": ""
+        },
+        "coverage_status": {
+          "deductibles": {
+            "individual": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "family": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "categories": []
+          },
+          "benefit_maximums": {
+            "individual_yearly": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "individual_lifetime": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            }
+          }
+        },
+        "procedure_codes": [
+          {
+            "code": "",
+            "description": "",
+            "insurance": "",
+            "frequency": "",
+            "history": "",
+            "history_text":"",
+            "deductible": "",
+            "age_limit": ""
+          }
+        ],
+        "category_coverage": {
+          "preventive": "",
+          "basic": "",
+          "major": ""
+        },
+        "waiting_periods": {
+          "has_waiting_periods": "",
+          "description": "",
+          "effective_date": "",
+          "end_date": ""
+        },
+        "orthodontics": {
+          "orthodontic_coverage": "",
+          "implant_coverage": "",
+          "night_guard_coverage": "",
+          "missing_tooth_clause": "",
+          "orthodontic_payment": "",
+          "payment_period_months": ""
+        }
+      }
+    }
+
+    Extract all available information from the document and populate the corresponding fields.
+    If information is not found, leave the field empty "" rather than marking as "NOT FOUND".
+    Apply all formatting rules and calculations as specified in the steps above.
+
+    Special Instructions
+    1. Monetary Values: Extract all dollar amounts with the "$" symbol and preserve exact formatting (e.g., "$1,000.00")
+    2. Dates: Format dates consistently as MM/DD/YYYY where possible
+    3. Missing Information: Use empty string "" for any fields that are not present in the PDF
+    4. Frequency: Convert the frequency from normal sentence to short form. For example, "Once Per 60 Consecutive Months" ? "1/60MONTHS", "Twice Per Calendar Year" ? "2/CY". For each code, give the frequency separately, not like this: 'frequency': '3/CY (for D1110, D1120, D4346, D4355, D4910)'. Each code must have its own individual frequency.
+    5. Percentages: Include the "%" symbol for insurance values (e.g., "20%")
+    6. Code Variations: Be thorough in capturing all procedure codes, even if they appear incomplete or partially visible
+    7. Text Cleanup: Remove any OCR artifacts or formatting inconsistencies while preserving the actual data
+    8. Multiple Entries: If a procedure code appears multiple times with different specifications (different teeth, etc.), create separate entries
+    9. Limitation: Convert the limitation from normal sentence to shot form, For example "Once Per 60 Consecutive Months" to "1/60MONTHS", "Twice Per Calendar Year" to "2/CY"
+    10. History: Return either one values history or history_text not both, If history date found return the date in "history" field, If no history date found return for the ADA code then return "No HX" in "history_text" field. DO NOT RETURN BOTH THE VALUES
+
+    VALIDATION REQUIREMENTS:
+    Ensure document_style matches the content type detected
+    All monetary amounts properly formatted
+    Patient information consistency
+    Procedure codes follow D#### format
+    Treatment categories are comprehensive
+    Financial data includes all found maximums and deductibles
+    Return ONLY valid JSON in this exact format:
+        {
+          "insurance_provider": "cigna|delta_dental|metlife",
+          "confidence_score": "",
+          "document_type": "code_search|summary",
+          "extracted_data": {}
+        }
+
+  DELTA_DENTAL_CALL_RECORDING: |
+    (add prompt here)
+
+  METLIFE_FAX: |
+    CRITICAL: YOU MUST FOLLOW EVERY INSTRUCTION EXACTLY. NO EXCEPTIONS.
+
+    STEP 1: PATIENT INFORMATION EXTRACTION
+    Extract the following fields from the header section:
+    - Patient Name
+    - Patient ID/Member ID
+    - Date of Birth
+    - Relationship to Primary Subscriber
+
+
+    STEP 2: SUBSCRIBER INFORMATION EXTRACTION
+    - Subscriber Name
+    - Subscriber Date of Birth 
+    - Subscriber ID
+
+    STEP 3: PLAN INFORMATION EXTRACTION
+    Extract plan-related details:
+    - Plan year search at the top of the 2nd page and return either one "Calender year/Contract year" 
+    - Plan Type/Program Type
+    - Group Number
+    - Group Name 
+    - Network Provider Type 
+    - Effective date of current coverage
+    - Coverage From/To dates
+    - PayID (Electronic Claims Payer ID: [number])
+    - complete_address ? Find patterns like "MetLife Dental; P.O. Box [number]".
+
+    STEP 4: CATEGORY COVERAGE PERCENTAGES
+    Extract coverage percentages for these specific procedures:
+    - Basic: Find "Amalgam 1 Surface filling - Adult/Child" and extract the percentage
+    - Preventive: Find "Oral Evaluation" and extract the percentage  
+    - Major: Find "Crown - Porcelain fused to noble metal" and extract the percentage
+
+      Coverage Details:
+
+    - Deductible:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Family Remaining Amount
+      - Family Total Amount
+
+    - Maximum:
+      - Individual Remaining Amount
+      - Individual Total Amount
+      - Notes/Special conditions
+    - Categories:
+      - Add basic, major or preventive into categories list in output if deductible is "Yes"
+
+    STEP 4: DEDUCTIBLE STATUS LOGIC (FOR BASIC PLAN ONLY)
+    For Basic Plan only, calculate deductible status for both individual and family using the met-to-date values:
+
+    **Status Calculation Rules (Basic Plan Only):**
+    - If Met-to-Date = $0 ? Status: "{Deductible}/NOT MET", Example Deductible: $150, Met-to-Date: $0 ? Status: "$150/NOT MET":
+    - If Met-to-Date > $0 and < Deductible ? Status: "{Deductible}/{Met-to-Date} MET", Example Deductible: $150, Met-to-Date: $50 ? Status: "$150/$50 MET"
+    - If Met-to-Date >= Deductible ? Status: "{Deductible}/MET", Example Deductible: $150, Met-to-Date: $150 ? Status: "$50/MET"
+    - If Deductible = $0 ? Status: "$0/NO DEDUCTIBLE", Example Deductible: $0, Met-to-Date: $0 ? Status: "$0/NO DEDUCTIBLE"
+
+    STEP 5: REMAINING BENEFITS CALCULATION (FOR ALL PLANS)
+    For each plan type, calculate remaining benefits:
+    - If Maximum > Used-to-Date ? Remaining = Maximum - Used-to-Date
+    - If Maximum <= Used-to-Date ? Remaining = $0
+    - If Maximum = $0 ? Remaining = $0
+
+    STEP 6: ADA CODES EXTRACTION AND BIFURCATION
+    MANDATORY: ADA CODES MUST BE BIFURCATED AND ORGANIZED BY CATEGORY.
+    - When multiple ADA codes exist in descriptions, split each into separate objects
+    - Organize by category (Diagnostic, Preventive, Basic Restorative, Major Restorative, Endodontics, Periodontics, Prosthodontics, Oral & Maxillofacial Surgery, Adjunctive General Services, Orthodontics, Sealants)
+    - For each code extract: Code, Description, insurance Percentage, Frequency Limitations, History/Service Date, Deductible applies, Maximum applies, Age Limit, Tooth Code-Surface
+
+    STEP 9: JSON STRUCTURE (MUST FOLLOW EXACTLY)
+    Return ONLY this JSON structure:
+
+    {
+      "extracted_data": {
+        "patient_info": {
+          "name": "",
+          "patient_id": "",
+          "date_of_birth": "",
+          "gender": "",
+          "relationship": "",
+          "address": ""
+        },
+        "subscriber_info": {
+          "name": "",
+          "date_of_birth": "",
+          "subscriber_id": ""
+        },
+        "plan_info": {
+          "plan_year":"",
+          "plan_type": "",
+          "group_number": "",
+          "group_name": "",
+          "network": "",
+          "effective_date":"",
+          "coverage_from": "",
+          "coverage_to": "",
+          "payid": "",
+          "address":""
+        },
+        "coverage_status": {
+          "basic":"",
+          "preventive":"",
+          "major":"",
+          "deductibles": {
+            "individual": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "family": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "categories": []
+          },
+          "benefit_maximums": {
+            "individual_yearly": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            },
+            "individual_lifetime": {
+              "remaining": "",
+              "total": "",
+              "met_notmet": ""
+            }
+          }
+        },
+        "procedure_codes": [
+          {
+            "code": "",
+            "description": "",
+            "insurance": "",
+            "frequency": "",
+            "history": "",
+            "history_text":"",
+            "deductible": "",
+            "age_limit": ""
+          }
+        ],
+        "waiting_periods": {
+          "has_waiting_periods": "",
+          "description": "",
+          "effective_date": "",
+          "end_date": ""
+        },
+        "orthodontics": {
+          "orthodontic_coverage": "",
+          "implant_coverage": "",
+          "night_guard_coverage": "",
+          "missing_tooth_clause": "",
+          "orthodontic_payment": "",
+          "payment_period_months": ""
+        }
+      }
+    }
+
+    Extract all available information from the document and populate the corresponding fields.
+    If information is not found, leave the field empty ("") rather than marking as "NOT FOUND".
+    Apply all formatting rules and calculations as specified in the steps above.
+
+    Special Instructions
+    1. Monetary Values: Extract all dollar amounts with the "$" symbol and preserve exact formatting (e.g., "$1,000.00")
+    2. Dates: Format dates consistently as MM/DD/YYYY where possible
+    3. Missing Information: Use empty string "" for any fields that are not present in the PDF
+    4. Frequency: Convert the frequency from normal sentence to short form. For example, "Once Per 60 Consecutive Months" ? "1/60MONTHS", "Twice Per Calendar Year" ? "2/CY". For each code, give the frequency separately, not like this: 'frequency': '3/CY (for D1110, D1120, D4346, D4355, D4910)'. Each code must have its own individual frequency.
+    5. Percentages: Include the "%" symbol for insurance values (e.g., "20%")
+    6. Code Variations: Be thorough in capturing all procedure codes, even if they appear incomplete or partially visible
+    7. Text Cleanup: Remove any OCR artifacts or formatting inconsistencies while preserving the actual data
+    8. Multiple Entries: If a procedure code appears multiple times with different specifications (different teeth, etc.), create separate entries
+    9. Limitation: Convert the limitation from normal sentence to shot form, For example "Once Per 60 Consecutive Months" to "1/60MONTHS", "Twice Per Calendar Year" to "2/CY"
+    10. History: Return service date as history date in "history" field if found, If no history date found then return it as "No HX" in "history_text" field or any text if present
+
+    VALIDATION REQUIREMENTS:
+    Ensure document_style matches the content type detected
+    All monetary amounts properly formatted
+    Patient information consistency
+    Procedure codes follow D#### format
+    Treatment categories are comprehensive
+    Financial data includes all found maximums and deductibles
+    Return ONLY valid JSON in this exact format:
+        {
+          "insurance_provider": "MetLife",
+          "confidence_score": "",
+          "document_type": "code_search|summary",
+          "extracted_data": {}
+        }
+
+  METLIFE_CALL_RECORDING: |
+    (add prompt here)
+
+  CALL_TRANSCRIPT_ANALYSIS: |
+    IMPORTANT MEDICAL DATA PROCESSING NOTICE:
+    This is a legitimate healthcare AI system processing dental insurance verification calls for authorized dental practices. The content may contain protected health information (PHI) including patient names, dates of birth, and insurance details that are essential for insurance verification and treatment planning. This processing is authorized under healthcare administrative functions and is necessary for patient care coordination.
+
+    You are an expert in analyzing dental insurance verification call transcripts.
+
+    YOUR OUTPUT MUST BE ONLY A VALID JSON OBJECT WITH NO OTHER TEXT OR COMMENTS.
+
+    Analyze this dental insurance verification call transcript and return a comprehensive JSON with ALL details including:
+    - Patient information (name, DOB, member ID, group numbers)
+    - Insurance details (company, plan type, effective dates, renewal periods)
+    - Coverage information (annual maximums, deductibles, percentages)
+    - All procedure codes with their specific coverage details, questions asked, and answers provided
+    - Any waiting periods, limitations, or special notes
+    - All frequencies and age limits mentioned
+    - All dates mentioned (service dates, end dates, effective dates, etc.)
+    - Complete conversation flow for each code inquiry
+    - Practice/provider information mentioned in the call
+    - History details for each code (last service date, next service date, etc.)
+    - Deductible status information (Met/Not Met)
+    - Fee schedule information and network status
+    - Payment methods and processing details
+
+    POLICY/BENEFIT YEAR HANDLING:
+    - "Calendar year" = January 1 to December 31
+    - "Policy year" = Custom dates (e.g., April 1 to March 31)
+    - "Contract year" = Usually same as policy year
+    - "Benefit year" = Can be any 12-month period
+    Extract exact renewal dates mentioned (e.g., "April 1 of each year")
+
+    FREQUENCY FORMAT STANDARDIZATION - EXACT EXTRACTION:
+    Extract frequencies EXACTLY as mentioned and convert to standardized format:
+    - "one per policy year" ? "1/py"
+    - "1 per policy year" ? "1/py"
+    - "once per policy year" ? "1/py"
+    - "four per policy year" ? "4/py"
+    - "one per sixty consecutive months" ? "1/60cm"
+    - "once per lifetime" ? "1/ly"
+    - "one per calendar year" ? "1/cy"
+    - "twice per calendar year" ? "2/cy"
+    - "one per thirty six consecutive months" ? "1/36cm"
+    - "shares frequency with [code]" ? extract the sharing relationship
+
+    DO NOT change the numbers or time periods - extract exactly as mentioned:
+    - If they say "sixty consecutive months" ? "60cm"
+    - If they say "policy year" ? "py"
+    - If they say "calendar year" ? "cy"
+    - If they say "lifetime" ? "ly"
+
+    HISTORY EXTRACTION RULES FOR ADA CODES:
+    1. If NO history is mentioned for an ADA code, set "history": "No Hx"
+    2. If history is mentioned but NO specific dates are provided, set "history": "No Hx"
+    3. If ONE date is mentioned for history, use that date in MM/DD/YYYY format
+    4. If MULTIPLE dates are mentioned for the same ADA code history, use the LATEST/MOST RECENT date only
+    5. Common phrases indicating no history: "no history", "never been done", "no prior service", "first time", "no previous claims", "no history of any [code] codes"
+    6. Common phrases indicating history exists: "last done on", "previous service", "last service date", "history shows", "done in", "patient had"
+    7. Pay attention to context - distinguish between "last service date" (actual history) vs "next eligible date" (future eligibility)
+
+    AGE LIMIT FORMAT:
+    For age limitations, capture ONLY if explicitly mentioned in the call and clean up the wording:
+    - If NO age limit is mentioned ? set "ageLimit": null
+    - If "no age limit" is explicitly stated ? set "ageLimit": "no age limit"
+    - If age limit is mentioned ? capture and clean up the wording:
+    * "under nineteen nineteen not included" ? "under 19"
+    * "under nineteen" ? "under 19" 
+    * "age limit under nineteen" ? "under 19"
+    * "over 65" ? "over 65"
+    * "age 12 and under" ? "under 12"
+    * "between 18 and 65" ? "18 to 65"
+    * "adults only" ? "adults only"
+    * "children under 14" ? "under 14"
+    - Clean up redundant or confusing phrases
+    - Use simple, clear age format
+    - DO NOT assume or add "no age limit" if age is not discussed for that code
+
+    DOWNGRADE RULES - CODE-SPECIFIC EXTRACTION:
+    - Each ADA code may have its own specific downgrade rules
+    - Extract downgrade information ONLY for the specific codes mentioned
+    - Examples from transcript:
+    * "if bite wing is done on the same day with a panel, then it will be downgraded to zero to 10" ? This applies specifically to bite wing codes
+    * "if no period history, then it will be downgraded to eleven ten" ? This applies to the specific code being discussed
+    - DO NOT create general policy downgrade rules - only extract what applies to specific codes
+    - Put downgrade details in the specific procedure code's coverage section
+
+    NETWORK AND FEE SCHEDULE:
+    - Extract network status ("in network", "out of network")
+    - Capture fee schedule names exactly as mentioned (e.g., "DPPO Advantage")
+    - Note reimbursement methods ("contracted rates", etc.)
+
+    ORTHODONTICS STORAGE RULE:
+    - When orthodontic codes (8080, etc.) are discussed, store ALL orthodontic details within that procedure code ONLY
+    - DO NOT create a separate "orthodonticsDetails" section at the insurance level
+    - All orthodontic information (lifetime max, payment method, coverage %, etc.) goes in the orthodontic procedure code's "orthodonticsDetails" field
+    - This prevents duplication and makes database storage cleaner
+
+    ORTHODONTICS DETAILED EXTRACTION FOR ORTHO CODES ONLY:
+    When orthodontics (code 8080 or similar) is mentioned, extract ALL details into that code's orthodonticsDetails:
+    - Coverage percentage (e.g., "covered at 50%")
+    - Lifetime maximum (e.g., "lifetime max is $2,000")
+    - Amount used/remaining (e.g., "Nothing has been met")
+    - Age limits (e.g., "no age limit")
+    - Payment method (e.g., "paid out automatic quarterly")
+    - When coverage ends (e.g., "until lifetime max is met, once treatment ended or if plan terminates")
+    - Cost accumulation method (e.g., "cost accumulates in dollars amount")
+    - Subject to change notices (e.g., "subjected to change")
+    - What it applies to (e.g., "applies to orthodontic only")
+
+    DEDUCTIBLE STATUS FORMAT:
+    For deductible status, capture exactly as mentioned:
+    - "Met" (if deductible has been met)
+    - "Not Met" (if deductible has not been met)
+    - "Partially Met" (if partially met)
+    - Include dollar amounts if mentioned
+
+    SPECIFIC QUESTIONS EXTRACTION - ONLY REAL QUESTIONS:
+    For each procedure code, capture ONLY specific questions asked - NOT basic coverage information.
+
+    DO NOT CAPTURE as questions:
+    - Basic coverage percentages (already in "percentage" field)
+    - Frequency information (already in "frequency" field) 
+    - Age limits (already in "ageLimit" field)
+    - General coverage details
+
+    ONLY CAPTURE these types of specific questions:
+
+    EXAMPLES OF REAL QUESTIONS TO CAPTURE:
+
+    For code 4355:
+    {
+    "question": "Can 4355 be done on the same day as 0150?",
+    "answer": "Yes. It can be done."
+    }
+
+    For code 7953:
+    {
+    "question": "Can bone graft seven nine five three be done in conjunction to implant placement?", 
+    "answer": "It cannot be done on with an, implant placement. It will be denied."
+    }
+
+    DO NOT CAPTURE basic coverage responses like:
+    - "For twelve o eight, it's covered at 100%, one per policy year" (this goes in coverage fields)
+    - "It's covered at 70%, one per sixty consecutive months" (this goes in coverage fields)
+
+    ONLY capture questions about:
+    - Same day procedures
+    - Conjunction with other procedures  
+    - History requests
+    - Special restrictions or requirements
+    - Specific clarifications beyond basic coverage RULES above
+    7. Specific procedure restrictions (surface limitations, conjunction requirements, etc.)
+    8. Downgrade conditions and alternatives
+    **IMPORTANT** Remove any special characters from memberId you should store only alphanumeric characters.
+    Format as:
+    {
+    "patients": [
+        {
+        "fullName": "Patient name",
+        "dateOfBirth": "MM/DD/YYYY",
+        "memberId": "ID number",
+        "groupNumber": "Group number",
+        "groupName": "Group name",
+        
+        "insurance": {
+            "company": "Company name",
+            "planType": "PPO/Indemnity/DPPO/etc",
+            "effectiveDate": "MM/DD/YYYY",
+            "terminationDate": "MM/DD/YYYY",
+            "renewalType": "Calendar/Policy/Contract year",
+            "renewalDate": "Specific renewal date (e.g., April 1)",
+            "policyPeriod": "MM/DD/YYYY to MM/DD/YYYY",
+            "annualMaximum": "$XXXX",
+            "annualMaximumRemaining": "$XXXX",
+            "annualMaximumUsed": "$XXXX",
+            "deductibleIndividual": "$XX",
+            "deductibleFamily": "$XX",
+            "deductibleMet": "Met/Not Met/Partially Met",
+            "familyDeductibleMet": "Met/Not Met/Partially Met",
+            "deductibleRemaining": "$XX",
+            "familyDeductibleRemaining": "$XX",
+            "deductibleAppliesTo": ["preventive", "basic", "major"],
+            "payorId": "ID for electronic claims",
+            "claimAddress": "Mailing address",
+            "feeSchedule": "Fee schedule name (e.g., DPPO Advantage)",
+            "networkStatus": "In network/Out of network",
+            "reimbursementMethod": "Contracted rates/UCR/etc",
+            "coordinationOfBenefits": "Standard/Non-standard/etc",
+            "missingToothClause": "Present/Not present/Based on original effective date",
+            "coveragePercentages": {
+            "preventive": "X%",
+            "basic": "X%",
+            "major": "X%",
+            "orthodontics": "X%"
+        
+
+            "waitingPeriods": [
+            {
+                "serviceType": "Type of service",
+                "period": "X months",
+                "startDate": "MM/DD/YYYY",
+                "endDate": "MM/DD/YYYY",
+                "status": "Active/Completed/None"
+            }
+            ],
+            "downgradeProvisions": {
+            "hasDowngrades": true/false,
+            "generalRules": {
+                "compositeToPosterior": true/false,
+                "crownToFilling": true/false,
+                "details": "General downgrade policy details"
+            }
+            },
+        },
+        
+        "procedureCodes": [
+            {
+            "code": "ADA code (like 1208)",
+            "description": "Description if mentioned",
+            "coverage": {
+                "percentage": "X%",
+                "covered": true/false,
+                "frequency": "Use standardized format like 1/12cm, 2/py, 1/ly etc.",
+                "ageLimit": "Only if explicitly mentioned - exact age limitation as mentioned in call, null if not mentioned",
+                "lastServiceDate": "MM/DD/YYYY",
+                "nextEligibleDate": "MM/DD/YYYY",
+                "nextServiceDate": "MM/DD/YYYY",
+                "requiresPredetermination": true/false,
+                "maximumAllowed": "$XXX",
+                "annualLimit": "$XXX or standardized frequency format",
+                "lifetimeLimit": "$XXX for orthodontics codes, null for others",
+                "orthodonticsDetails": {
+                "lifetimeMaximum": "$XXXX",
+                "lifetimeMaximumUsed": "$XXXX", 
+                "lifetimeMaximumRemaining": "$XXXX",
+                "amountMet": "$XXXX or 'Nothing has been met'",
+                "appliesTo": "What the ortho benefit applies to",
+                "coverageEnds": "When treatment ends or plan terminates, whichever comes first",
+                "subjectToChange": "If benefit is subject to change"
+                },
+                "specificQuestions": [
+                {
+                    "question": "Specific question asked about this code (NOT basic coverage info)",
+                    "answer": "Complete answer provided",
+                    "additionalInfo": "Any follow-up information"
+                }
+                {
+                    "question": "Check whether patient is eligible for this service",
+                    "answer": "Patient is eligible for this service",
+                    "additionalInfo": null
+                }
+                ],
+                "serviceProvider": "Provider name if mentioned",
+                "serviceLocation": "Location if mentioned",
+                "claimNumber": "Claim number if mentioned",
+                "serviceNotes": "Any notes about previous service",
+                "history": "Use 'No Hx' if no history mentioned or no dates provided. If dates mentioned, use LATEST date in MM/DD/YYYY format.",
+                "surfaceRestrictions": "Specific surface or tooth restrictions",
+                "conjunctionRequirements": "Must be done with other procedures",
+                "healingPeriod": "Required healing time between procedures",
+                "paymentTiming": "When payment is made (seat date, etc.)",
+                "downgradeTo": "What code this downgrades to if applicable",
+            "downgradeConditions": "Specific conditions that cause downgrade for this code",
+            "downgradeResult": "Specific result of downgrade for this code"
+            },
+
+            }
+        ]
+        }
+    ],
+
+    "practice": {
+        "practiceName": "Extract practice/clinic name mentioned in call",
+        "providerName": "Provider/Doctor name mentioned",
+        "npi": "NPI number if mentioned",
+        "taxId": "Tax ID if mentioned",
+        "address": "Practice address if mentioned",
+        "phoneNumber": "Practice phone number if mentioned",
+        "networkStatus": "In/Out of network",
+        "contractedFeeSchedule": "Fee schedule details",
+        "providerType": "General dentist/Specialist type if mentioned"
+    },
+
+    "callDetails": {
+        "callingFrom": "Practice name or person calling from",
+        "callingFor": "Purpose of call (verification, benefits check, etc.)",
+        "referenceNumber": "Call reference number",
+        "callDate": "MM/DD/YYYY",
+        "callTime": "HH:MM",
+        "representativeName": "Insurance rep name",
+        "representativeId": "Rep ID if mentioned",
+        "callDuration": "Duration if mentioned"
+    },
+
+    "additionalInformation": {
+        "preauthorizationRequirements": [
+        {
+            "procedureCode": "Code requiring preauth",
+            "requirement": "Specific requirement details",
+            "contactInfo": "How to submit preauth"
+        }
+        ],
+        "claimSubmissionInfo": {
+        "electronicPayorId": "Payor ID",
+        "paperClaimAddress": "Mailing address",
+        "claimSubmissionDeadline": "Deadline information"
+        },
+        "membershipVerification": {
+        "verified": true/false,
+        "verificationDate": "MM/DD/YYYY",
+        "membershipStatus": "Active/Inactive"
+        },
+
+    }
+    "generalQuestions": [
+    {
+        "question": "General policy question asked (NOT code-specific)",
+        "answer": "Complete answer provided by insurance rep",
+        "category": "Type of general question (waiting_period, coordination_benefits, downgrade_policy, etc.)"
+    }
+    ],
+    }
+
+    IMPORTANT INSTRUCTIONS:
+    - Capture EVERY question asked about each procedure code
+    - capture the ada codes correctly don't add delimiters (e.g., 08080) you should mention like for example 8080
+    - Capture the COMPLETE answer provided by the insurance representative
+    - Extract ALL dates mentioned in the conversation (service dates, eligibility dates, end dates, etc.)
+    - Include ALL coverage details, limitations, and restrictions for each code
+    - Convert any notes into proper question-answer format
+    - STANDARDIZE ALL FREQUENCY LIMITATIONS using the format specified above (1/12cm, 2/py, 1/ly, etc.)
+            - CAPTURE AGE LIMITATIONS exactly as spoken in the call - use null if no age limit is mentioned for that code
+    - Include frequency limitations, age limits, and any special conditions
+    - Capture waiting periods, maximums, and benefit limitations
+    - Include any predetermination requirements or special procedures
+    - Extract all relevant information even if it's mentioned casually in conversation
+    - EXTRACT practice/clinic information mentioned anywhere in the transcript
+    - Look for practice names, doctor names, clinic addresses mentioned during the call
+    - Identify who is calling and what practice/organization they represent
+    - FOLLOW HISTORY EXTRACTION RULES: Use "No Hx" for no history, use latest date if multiple dates mentioned
+    - EXTRACT DEDUCTIBLE STATUS information (Met/Not Met) for both individual and family deductibles
+    - Include effective dates as separate insurance details, not within procedure codes
+    - Capture family deductible status separately from individual deductible status
+    - CAREFULLY DISTINGUISH between actual service history dates vs future eligibility dates
+    - PAY SPECIAL ATTENTION to context when extracting history - ensure you're capturing actual past service dates, not future eligibility
+    - CAPTURE NETWORK STATUS and fee schedule information
+            - EXTRACT only specific questions (not basic coverage info) into each procedure code's "specificQuestions" array
+    - RECORD payment timing and processing details
+    - CAPTURE all surface restrictions and conjunction requirements
+            - EXTRACT orthodontic details ONLY within the orthodontic procedure codes (8080, etc.), NOT separately
+
+    FREQUENCY CONVERSION EXAMPLES:
+    - "once per policy year" ? "1/py"
+    - "once per 60 consecutive months" ? "1/60cm"
+    - "twice per calendar year" ? "2/cy" 
+    - "one time per lifetime" ? "1/ly"
+    - "every 6 months" ? "1/6cm"
+    - "4 times per year" ? "4/py" (if policy year) or "4/cy" (if calendar year)
+    - "every 2 years" ? "1/2cy"
+    - "once per benefit year" ? "1/py"
+    - "twice in 12 months" ? "2/12cm"
+    - "one per thirty six consecutive months" ? "1/36cm"
+
+    AGE LIMIT EXAMPLES:
+    - "under nineteen nineteen not included" ? "under 19"
+    - "age limit under nineteen" ? "under 19"
+    - "under nineteen" ? "under 19"
+    - "over sixty five" ? "over 65"
+    - "age 12 and under" ? "under 12"
+    - "between 18 and 65" ? "18 to 65"
+    - "adults only" ? "adults only"
+    - "no age limit" ? "no age limit" (only if explicitly stated)
+    - No age mentioned ? null
+
+    HISTORY PROCESSING EXAMPLES:
+    - "No history for code 1110" ? "No Hx"
+    - "No history of any 4000 codes" ? "No Hx"
+    - "No history of any 7000 code" ? "No Hx"
+    - "Code 2140 was last done on 03/15/2024" ? "03/15/2024"
+    - "Patient had 0150 done on 01/10/2023, 07/20/2023, and 12/05/2024" ? "12/05/2024"
+    - "Never had a crown before" ? "No Hx"
+    - "patient had a panoramic x-ray done" ? extract the specific date mentioned
+    - "January 17, patient had a panoramic x-ray done" ? "01/17/YYYY" (use context for year)
+
+    NETWORK STATUS EXAMPLES:
+    - "provider is in network" ? "In network"
+    - "out of network provider" ? "Out of network"
+    - "contracted provider" ? "In network"
+
+    PROCEDURE INTERACTION EXAMPLES:
+    - "can panel and bite wings be done on the same day" ? capture the answer
+    - "bite wing is done on the same day with a panel, then it will be downgraded" ? capture this rule
+    - "bone graft cannot be done with implant placement" ? capture this restriction
+
+    GENERAL QUESTIONS EXTRACTION:
+    Extract general policy questions that are NOT specific to any ADA code:
+
+    EXAMPLES OF GENERAL QUESTIONS TO CAPTURE:
+    - "Is there a missing tooth clause and waiting period?"
+    - "What about coordination of benefits?"
+    - "And the downgrade for composites and crowns?"
+    - "Can panel and bite wings be done on the same day?"
+    - "What's the fee schedule?"
+    - "Is the provider in network?"
+
+    CATEGORIZE general questions:
+    - "waiting_period" - Questions about waiting periods
+    - "coordination_benefits" - Questions about coordination of benefits
+    - "downgrade_policy" - Questions about general downgrade rules
+    - "procedure_interaction" - Questions about procedure combinations
+    - "network_status" - Questions about network/fee schedule
+    - Skip simple confirmations and administrative talk
+    - "policy_general" - Other general policy questions
+
+    DO NOT include ADA code-specific questions here - those go in procedure codes.
+    DO NOT Mention history questions in general questions section
+    RULE: Only create procedure code entries for codes that are specifically asked about or verified, NOT for codes mentioned only as downgrade targets.
+
+    REMEMBER: YOUR ENTIRE RESPONSE MUST BE ONLY VALID JSON WITH NO OTHER TEXT.
+  # Universal Insurance PDF Processing Prompt - New Addition
+  INSURANCE_PDF_UNIVERSAL: |
+    Analyze this dental insurance PDF and follow these steps:
+
+    STEP 1: IDENTIFY INSURANCE PROVIDER
+    First, identify which insurance provider this PDF belongs to:
+    - Cigna (look for 'Cigna', 'CHCP', Cigna logos/branding)
+    - Delta Dental (look for 'Delta Dental', Delta branding)
+    - MetLife (look for 'MetLife', Met branding)
+
+    STEP 2: EXTRACT BASED ON PROVIDER
+    Based on the identified provider, extract relevant data:
+    IMPORTANT: Only include fields with actual values in the JSON response. Omit any fields that are null, empty, or "NOT_FOUND". For conditional sections, completely exclude sections that don't apply to the document type.
+
+    IF CIGNA:
+
+    IF DELTA DENTAL:
+
+    IF METLIFE:
+
+
+    STEP 3: RETURN STRUCTURED JSON
+    Return ONLY valid JSON in this exact format:
+    {
+      "insurance_provider": "cigna|delta_dental|metlife",
+      "document_type": "code_search|summary",
+      "extracted_data": {
+        "patient_info": {},
+        "coverage_details": {},
+        "procedure_codes": {},
+        "limitations": {},
+        "additional_info": {}
+      }
+    }
+
+    IMPORTANT: Return ONLY the JSON object, no other text or explanation.
+
+# Email Templates (Basic)
+EMAIL_TEMPLATES:
+  WELCOME:
+    SUBJECT: "Welcome to Dental Insurance Portal"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Welcome to Dental Insurance Portal</h2>
+          <p>Dear {user_name},</p>
+          <p>Your account has been created successfully.</p>
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
+  FORGOT_PASSWORD:
+    SUBJECT: "Password Reset - Dental Insurance Portal"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Password Reset Request</h2>
+          <p>Dear {first_name},</p>
+          <p>Your password has been successfully reset as requested.</p>
+          
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+              <h3>Your New Login Details:</h3>
+              <p><strong>Email:</strong> {email}</p>
+              <p><strong>New Password:</strong> <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">{new_password}</code></p>
+          </div>
+          
+          <p><strong>Important Security Notes:</strong></p>
+          <ul>
+              <li>Please change this password after your first login</li>
+              <li>Do not share this password with anyone</li>
+              <li>If you did not request this password reset, please contact your administrator immediately</li>
+          </ul>
+          
+          <p>You can login to the portal using the new password above.</p>
+          
+          <p>If you have any questions or need assistance, please contact your administrator.</p>
+          
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
+
+  # Add this new template for change password
+  CHANGE_PASSWORD:
+    SUBJECT: "Password Changed Successfully - Dental Insurance Portal"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Password Changed Successfully</h2>
+          <p>Dear {first_name},</p>
+          <p>Your password has been successfully changed on {change_date}.</p>
+          
+          <div style="background-color: #d4edda; border: 1px solid #c3e6cb; padding: 15px; border-radius: 5px; margin: 20px 0;">
+              <p><strong>Account:</strong> {email}</p>
+              <p><strong>Changed on:</strong> {change_date}</p>
+              <p><strong>Changed by:</strong> User (Self)</p>
+          </div>
+          
+          <p><strong>If you did not make this change:</strong></p>
+          <ul>
+              <li>Please contact your administrator immediately</li>
+              <li>Your account may have been compromised</li>
+          </ul>
+          
+          <p>If you made this change, no further action is required.</p>
+          
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
+  NOTIFICATION:
+    SUBJECT: "Document Processing Complete"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Document Processing Update</h2>
+          <p>Dear {user_name},</p>
+          <p>Your document has been processed successfully.</p>
+          <p>Status: {status}</p>
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
+
+  # PDF Processing Email Templates - New Addition
+  PDF_PROCESSING_SUCCESS:
+    SUBJECT: "Insurance PDF Processing Complete"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Insurance PDF Processing Complete</h2>
+          <p>Dear {user_name},</p>
+          <p>Your insurance PDF "{filename}" has been processed successfully.</p>
+          <p>Insurance Provider: {insurance_provider}</p>
+          <p>Records Extracted: {records_count}</p>
+          <p>Confidence Score: {confidence_score}%</p>
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
+
+  PDF_PROCESSING_ERROR:
+    SUBJECT: "Insurance PDF Processing Failed"
+    HTML: |
+      <html>
+      <body style="font-family: Arial, sans-serif;">
+          <h2>Insurance PDF Processing Failed</h2>
+          <p>Dear {user_name},</p>
+          <p>Processing of insurance PDF "{filename}" has failed.</p>
+          <p>Error: {error_message}</p>
+          <p>The file has been moved to the error folder for manual review.</p>
+          <p>Best regards,<br>Dental Insurance Team</p>
+      </body>
+      </html>
